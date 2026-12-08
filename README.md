@@ -303,6 +303,18 @@ print("All results saved successfully!")
 1)PM2.5 and NO₂ show a strong positive correlation, suggesting that both pollutants increase together, likely due to vehicle and industrial emissions.
 
 2)  # write other insights
+```
+1. Correlation Analysis Between Pollutants
+PM2.5 and PM10 show a strong positive correlation. This indicates that both pollutants generally increase together.
+2. Monthly Pollution Trend Analysis
+January and November show higher average PM2.5 concentrations, while August shows relatively lower concentrations. This indicates seasonal variations in air quality.
+3. Hourly Pollution Analysis
+Pollutant concentrations change throughout the day. PM2.5 and Ozone show different hourly patterns due to variations in environmental conditions.
+4. Missing Value Analysis
+PM2.5 has the highest percentage of missing observations compared with PM10, NO₂ and Ozone. Proper handling of missing values is important for accurate analysis.
+5. Daily Average Pollution Analysis
+Daily average calculations help identify changes in pollutant concentrations and detect days with unusually high pollution levels
+```
 
 **Result**
 
