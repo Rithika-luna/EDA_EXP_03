@@ -27,12 +27,274 @@ To compare air quality parameters in Delhi across different stations and analyze
 
 **Program**
 
-**Name : **
+**Name : S RITHIKA**
 
-**Reg No:**
+**Reg No: 212225040344**
 
 #Write your code here
+1.
+```
 
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+from sklearn.preprocessing import MinMaxScaler, StandardScaler
+
+# Load dataset
+df = pd.read_csv("del-sirifort-cpcb-2024-25 (1).csv")
+
+# Display dataset
+print("Dataset Shape:", df.shape)
+print("\nFirst 5 Rows:")
+display(df.head())
+
+```
+2
+```
+
+# Select required columns
+cols = [
+    'PM2.5 (µg/m³)',
+    'PM10 (µg/m³)',
+    'NO2 (µg/m³)',
+    'Ozone (µg/m³)'
+]
+
+data = df[cols].copy()
+
+# Convert columns into numeric format
+for col in cols:
+    data[col] = pd.to_numeric(data[col], errors='coerce')
+
+# Check missing values before handling
+print("Missing Values Before:")
+print(data.isnull().sum())
+
+# Replace missing values with median
+data = data.fillna(data.median())
+
+# Check missing values after handling
+print("\nMissing Values After:")
+print(data.isnull().sum())
+
+print("\nCleaned Dataset:")
+display(data.head())
+```
+
+3
+```
+
+plt.figure(figsize=(12, 8))
+
+for i, col in enumerate(cols):
+    plt.subplot(2, 2, i+1)
+    plt.hist(data[col], bins=30, edgecolor='black')
+    plt.title(col)
+    plt.xlabel("Concentration")
+    plt.ylabel("Frequency")
+
+plt.tight_layout()
+plt.show()
+
+```
+4
+```
+
+spread = pd.DataFrame(index=cols)
+
+spread['Range'] = data.max() - data.min()
+spread['Variance'] = data.var()
+spread['Standard Deviation'] = data.std()
+spread['Coefficient of Variation (%)'] = (
+    data.std() / data.mean()
+) * 100
+
+print("Measures of Spread:")
+display(spread)
+
+
+```
+
+5
+
+```
+
+plt.figure(figsize=(12, 7))
+
+for i, col in enumerate(cols):
+    plt.subplot(2, 2, i+1)
+    sns.boxplot(y=data[col])
+    plt.title(col)
+
+plt.tight_layout()
+plt.show()
+
+# Detect outliers using IQR
+print("Outlier Detection:")
+
+for col in cols:
+    Q1 = data[col].quantile(0.25)
+    Q3 = data[col].quantile(0.75)
+
+    IQR = Q3 - Q1
+
+    lower = Q1 - 1.5 * IQR
+    upper = Q3 + 1.5 * IQR
+
+    outliers = data[
+        (data[col] < lower) | (data[col] > upper)
+    ]
+
+    print("\n", col)
+    print("Lower Bound:", lower)
+    print("Upper Bound:", upper)
+    print("Number of Outliers:", len(outliers))
+
+
+```
+6
+```
+
+minmax = MinMaxScaler()
+
+minmax_values = minmax.fit_transform(data)
+
+minmax_df = pd.DataFrame(
+    minmax_values,
+    columns=cols
+)
+
+print("Min-Max Scaled Values:")
+display(minmax_df.head(10))
+
+# Save all scaled values
+minmax_df.to_csv("MinMax_Scaled_Data.csv", index=False)
+
+
+```
+
+7
+```
+
+scaler = StandardScaler()
+
+standard_values = scaler.fit_transform(data)
+
+standard_df = pd.DataFrame(
+    standard_values,
+    columns=cols
+)
+
+print("Z-Score Standardized Values:")
+display(standard_df.head(10))
+
+# Save all standardized values
+standard_df.to_csv("Standardized_Data.csv", index=False)
+```
+8
+```
+
+
+def gini_coefficient(values):
+    values = np.array(values, dtype=float)
+
+    values = values[np.isfinite(values)]
+    values = np.sort(values)
+
+    n = len(values)
+
+    if n == 0 or np.sum(values) == 0:
+        return np.nan
+
+    index = np.arange(1, n + 1)
+
+    gini = (
+        2 * np.sum(index * values) /
+        (n * np.sum(values))
+    ) - ((n + 1) / n)
+
+    return gini
+
+
+print("Gini Coefficient:")
+
+for col in cols:
+    gini = gini_coefficient(data[col])
+    print(col, ":", round(gini, 4))
+
+```
+9
+```
+
+
+# Create Numerical Summary
+summary = pd.DataFrame(index=cols)
+
+summary['Mean'] = data.mean()
+summary['Median'] = data.median()
+summary['Mode'] = data.mode().iloc[0]
+summary['Minimum'] = data.min()
+summary['Q1'] = data.quantile(0.25)
+summary['Q3'] = data.quantile(0.75)
+summary['Maximum'] = data.max()
+
+
+# Create Measures of Spread
+spread = pd.DataFrame(index=cols)
+
+spread['Range'] = data.max() - data.min()
+spread['Variance'] = data.var()
+spread['Standard Deviation'] = data.std()
+spread['Coefficient of Variation (%)'] = (
+    data.std() / data.mean()
+) * 100
+
+
+# Create Gini Results
+def gini_coefficient(values):
+    values = np.array(values, dtype=float)
+    values = np.sort(values)
+    n = len(values)
+
+    if n == 0 or np.sum(values) == 0:
+        return np.nan
+
+    index = np.arange(1, n + 1)
+
+    return (2 * np.sum(index * values) /
+            (n * np.sum(values))) - ((n + 1) / n)
+
+
+gini_results = pd.DataFrame({
+    'Pollutant': cols,
+    'Gini Coefficient': [
+        gini_coefficient(data[col]) for col in cols
+    ]
+})
+
+
+# Display all results
+print("========== NUMERICAL SUMMARY ==========")
+display(summary)
+
+print("========== MEASURES OF SPREAD ==========")
+display(spread)
+
+print("========== GINI COEFFICIENT ==========")
+display(gini_results)
+
+
+# Save results
+summary.to_csv("Numerical_Summary.csv")
+spread.to_csv("Measures_of_Spread.csv")
+gini_results.to_csv("Gini_Results.csv", index=False)
+
+print("All results saved successfully!")
+
+
+```
 
 **Output**
 
