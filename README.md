@@ -298,6 +298,19 @@ print("All results saved successfully!")
 
 **Output**
 
+<img width="1262" height="841" alt="image" src="https://github.com/user-attachments/assets/c0996d77-5386-4deb-bdae-2e5359edda5a" />
+<img width="1017" height="812" alt="image" src="https://github.com/user-attachments/assets/bfba15a5-7b17-4196-8432-3f8d54a7fe12" />
+<img width="1002" height="815" alt="image" src="https://github.com/user-attachments/assets/2d837b05-f55a-4039-8801-8d14b4e3ab74" />
+<img width="1007" height="403" alt="image" src="https://github.com/user-attachments/assets/51b70bb1-938e-4c19-8734-dfe6f518614c" />
+
+<img width="1033" height="798" alt="image" src="https://github.com/user-attachments/assets/2426cad6-e38a-41ac-babf-464df949af70" />
+<img width="1052" height="788" alt="image" src="https://github.com/user-attachments/assets/528bb8a7-79c0-4300-a4a2-b8dfd51ad5f6" />
+<img width="1046" height="617" alt="image" src="https://github.com/user-attachments/assets/ecbe4c22-577d-491d-8fb2-0d55aebb8021" />
+<img width="1018" height="801" alt="image" src="https://github.com/user-attachments/assets/cacf8c84-d0a3-45f0-b6cb-41b9adf2d248" />
+
+<img width="966" height="747" alt="image" src="https://github.com/user-attachments/assets/26152375-b315-4e9c-8dbc-cf3f74b1567b" />
+<img width="982" height="807" alt="image" src="https://github.com/user-attachments/assets/3d83327d-224d-414e-999c-79728deaf52f" />
+
 **Interpretation**
 
 1)PM2.5 and NO₂ show a strong positive correlation, suggesting that both pollutants increase together, likely due to vehicle and industrial emissions.
